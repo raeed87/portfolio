@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Raeed Ahmad PK – BCA Student &amp; Full Stack Developer Intern from Kozhikode, Kerala. Explore my projects, skills, and get in touch." />
+    <title>Raeed Ahmad PK | Portfolio</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+
+    <header>
+        <nav>
+            <a href="index.html" class="nav-logo">Raeed<span> PK.</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <main>
+        <section class="hero" aria-label="Hero Introduction">
+            <div class="hero-inner">
+                <div class="hero-grid">
+                    <div class="hero-text">
+                        <span class="hero-badge">👋 Welcome to my Portfolio</span>
+
+                        <h1>Hi, I'm <span class="name">Raeed Ahmad PK</span></h1>
+                        <h2 style="font-size:1.2rem; color: var(--text-muted); font-weight:400; margin-bottom:1.25rem;">
+                            BCA Student &amp; Full Stack Developer Intern &middot; Co-Founder, Rubic Studio
+                        </h2>
+
+                        <p>
+                            Ambitious and motivated BCA student (4 semesters completed, 5th ongoing)
+                            from SAFI Institute, Kozhikode. Eager to apply programming expertise,
+                            logical thinking, and academic knowledge to
+                            <strong>real-world projects</strong> and grow into a skilled IT professional.
+                        </p>
+
+                        <div class="hero-buttons">
+                            <a href="portfolio.html" class="btn btn-primary">View My Work</a>
+                            <a href="contact.html" class="btn btn-secondary">Get In Touch</a>
+                        </div>
+
+
+                        <div class="stats-row" aria-label="Quick Stats">
+                            <div class="stat-item">
+                                <div class="num" id="visitCount">0</div>
+                                <div class="label">Site Visits</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="num">8+</div>
+                                <div class="label">Projects Done</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="num">3+</div>
+                                <div class="label">Years Learning</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-video">
+                        <div class="video-container-wrapper">
+                            <video id="heroIntroVideo" controls poster="intro_video_thumb.png">
+                                <source src="Raeed_Intro_Video_Premium.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="section" aria-label="Key Technologies">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Key Technologies</h2>
+                    <div class="underline"></div>
+                </div>
+                <div class="grid-3">
+                    <article class="card">
+                        <h3 class="text-accent">Core Skills</h3>
+                        <ul class="skill-tags">
+                            <li>MERN Stack</li>
+                            <li>Next.js</li>
+                            <li>Flutter</li>
+                            <li>Node.js &amp; Express.js</li>
+                            <li>Web Development</li>
+                            <li>HTML5 &amp; CSS3</li>
+                            <li>JavaScript</li>
+                            <li>React</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3 class="text-accent">Tools &amp; Database</h3>
+                        <ul class="skill-tags">
+                            <li>Git &amp; GitHub</li>
+                            <li>MongoDB &amp; SQL</li>
+                            <li>Firebase</li>
+                            <li>Postman</li>
+                            <li>Figma</li>
+                            <li>VS Code &amp; Android Studio</li>
+                            <li>Web Hosting &amp; Vercel</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3 class="text-accent">Soft Skills</h3>
+                        <ul class="skill-tags">
+                            <li>Adaptability</li>
+                            <li>Problem Solving</li>
+                            <li>Team Collaboration</li>
+                            <li>Logical Thinking</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="section" style="padding-top:0;" aria-label="Skills Visualization">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Skills at a Glance</h2>
+                    <div class="underline"></div>
+                    <p style="margin-top:0.75rem;">A visual snapshot of my core competencies</p>
+                </div>
+
+                <canvas id="skillCanvas" width="700" height="280" role="img"
+                    aria-label="Bar chart showing skill levels"></canvas>
+
+                <p class="center mt-1" style="font-size:0.8rem;">
+                     Canvas drawn using HTML5 &lt;canvas&gt; API
+                </p>
+            </div>
+        </section>
+    </main>
+
+
+    <footer>
+        <p>
+            &copy; 2025 <strong>Raeed Ahmad PK</strong> &nbsp;|&nbsp;
+            <a href="about.html">About</a> &nbsp;·&nbsp;
+            <a href="portfolio.html">Portfolio</a> &nbsp;·&nbsp;
+            <a href="contact.html">Contact</a>
+        </p>
+    </footer>
+
+    <script>
+
+        (function () {
+            let visits = parseInt(localStorage.getItem('visitCount') || '0');
+            visits++;
+            localStorage.setItem('visitCount', visits);
+            document.getElementById('visitCount').textContent = visits;
+        })();
+
+
+        (function drawCanvas() {
+            const canvas = document.getElementById('skillCanvas');
+            if (!canvas.getContext) return;
+            const ctx = canvas.getContext('2d');
+
+
+            const W = Math.min(canvas.parentElement.offsetWidth - 32, 700);
+            canvas.width = W;
+
+
+            const style = getComputedStyle(document.documentElement);
+            const canvasText = style.getPropertyValue('--canvas-text').trim() || '#0d0b09';
+            const canvasSub = style.getPropertyValue('--canvas-sub').trim() || '#554a40';
+            const accent = style.getPropertyValue('--accent').trim() || '#a62626';
+            const accentLight = style.getPropertyValue('--accent-light').trim() || '#c83232';
+
+            const skills = [
+                { label: 'HTML/CSS', value: 92, color: accent },
+                { label: 'JavaScript', value: 78, color: accentLight },
+                { label: 'React', value: 70, color: accent },
+                { label: 'Git/GitHub', value: 85, color: accentLight },
+                { label: 'DB Design', value: 65, color: accent },
+                { label: 'Problem Slv', value: 88, color: accentLight },
+            ];
+
+            const H = canvas.height;
+            const barW = Math.floor((W - 60) / skills.length);
+            const maxH = H - 60;
+
+
+            ctx.strokeStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.lineWidth = 1;
+            for (let y = 20; y < H - 30; y += 40) {
+                ctx.beginPath(); ctx.moveTo(20, y); ctx.lineTo(W - 20, y); ctx.stroke();
+            }
+
+            skills.forEach((skill, i) => {
+                const x = 30 + i * barW + barW * 0.15;
+                const bw = barW * 0.7;
+                const bh = (skill.value / 100) * maxH;
+                const y = H - 40 - bh;
+
+
+                const grad = ctx.createLinearGradient(0, y, 0, H - 40);
+                grad.addColorStop(0, skill.color);
+                grad.addColorStop(1, skill.color + '44');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.roundRect(x, y, bw, bh, 6);
+                ctx.fill();
+
+
+                ctx.fillStyle = canvasText;
+                ctx.font = 'bold 13px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(skill.value + '%', x + bw / 2, y - 8);
+
+
+                ctx.fillStyle = canvasSub;
+                ctx.font = '11px Inter, sans-serif';
+                ctx.fillText(skill.label, x + bw / 2, H - 18);
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
